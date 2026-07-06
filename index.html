@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speedy Badshah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="simulator-frame" id="app-frame">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <img src="assets/logo.jpg" alt="Speedy Badshah Logo" class="brand-logo">
+                <div class="brand-title">SPEEDY BADSHAH</div>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="app-nav">
+            <button class="nav-btn active" id="nav-customer" onclick="switchTab('customer')">Customer Hub</button>
+            <button class="nav-btn" id="nav-captain" onclick="switchTab('captain')">Captain Console</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Customer Hub View -->
+            <section id="view-customer" class="view active">
+                <div class="card">
+                    <h2 style="margin-top:0; font-size:18px;">Schedule a Delivery</h2>
+                    <form id="intake-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="pickup">Pickup Address</label>
+                            <input type="text" id="pickup" required placeholder="Enter pickup location">
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery">Delivery Coordinates / Address</label>
+                            <input type="text" id="delivery" required placeholder="Enter delivery location">
+                        </div>
+                        <div class="form-group">
+                            <label for="package-type">Package Type</label>
+                            <select id="package-type" required onchange="calculateFare()">
+                                <option value="documents">Documents (up to 1kg)</option>
+                                <option value="food">Food</option>
+                                <option value="groceries">Groceries</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="custom">Custom / Bulky (1kg+)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="instructions">Special Instructions</label>
+                            <textarea id="instructions" rows="2" placeholder="Any delivery notes..."></textarea>
+                        </div>
+
+                        <div class="fare-calculator">
+                            <div class="form-group" style="display:flex; gap:10px; margin-bottom: 8px;">
+                                <input type="text" id="promo-code" placeholder="Promo Code" style="flex:1;">
+                                <button type="button" class="btn-secondary" onclick="applyPromo()">Apply</button>
+                            </div>
+                            <div class="invoice-breakdown">
+                                <div class="invoice-row">
+                                    <span>Base Fare:</span>
+                                    <span id="base-fare">$5.00</span>
+                                </div>
+                                <div class="invoice-row">
+                                    <span>Weight Surcharge:</span>
+                                    <span id="weight-surcharge">$0.00</span>
+                                </div>
+                                <div class="invoice-row promo-row" id="promo-row" style="display:none; color: var(--success);">
+                                    <span>Promo Discount:</span>
+                                    <span id="promo-discount">-$0.00</span>
+                                </div>
+                                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 8px 0;">
+                                <div class="invoice-row" style="font-weight:bold; font-size: 18px;">
+                                    <span>Total:</span>
+                                    <span id="total-fare">$5.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn" style="margin-top: 16px;">Find Rider</button>
+                    </form>
+                </div>
+
+                <!-- Rider Matching Simulation (Hidden by default) -->
+                <div id="rider-simulation" class="card" style="display:none; text-align: center;">
+                    <div id="scanning-state">
+                        <div class="spinner"></div>
+                        <p style="margin-top: 12px; font-weight: 500;">Scanning for nearby active couriers...</p>
+                        <p id="progress-logger" style="color: var(--text-secondary); font-size: 12px; font-family: monospace;"></p>
+                    </div>
+                    <div id="matched-state" style="display:none;">
+                        <img src="assets/logo.jpg" alt="Captain" style="width: 60px; height: 60px; border-radius: 50%; border: 3px solid var(--success); margin-bottom: 12px;">
+                        <h3 style="margin: 0;">Captain Zahid Khan</h3>
+                        <p style="color: var(--text-secondary); margin: 4px 0 16px;">Vehicle: BADSHAH-99</p>
+                        <p style="color: var(--success); font-weight: bold; margin-bottom: 16px;">Arriving in 5 mins</p>
+
+                        <button class="btn" style="background-color: #25D366; color: white;" onclick="launchWhatsApp()">
+                            Contact via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Captain Console View -->
+            <section id="view-captain" class="view" style="display: none;">
+
+                <!-- Driver Onboarding Compliance Flow -->
+                <div class="card" id="onboarding-flow">
+                    <h2 style="margin-top:0; font-size:18px;">Compliance Verification</h2>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">
+                        Please upload your credentials to activate your account.
+                    </p>
+
+                    <div class="upload-area" id="upload-cnic" ondrop="handleDrop(event, 'cnic')" ondragover="handleDragOver(event)" onclick="document.getElementById('input-cnic').click()">
+                        <input type="file" id="input-cnic" hidden onchange="handleFileSelect(event, 'cnic')">
+                        <div class="upload-icon">📄</div>
+                        <p class="upload-text">Drag & Drop CNIC or Click to Browse</p>
+                        <p class="file-name" id="name-cnic"></p>
+                    </div>
+
+                    <div class="upload-area" id="upload-license" ondrop="handleDrop(event, 'license')" ondragover="handleDragOver(event)" onclick="document.getElementById('input-license').click()">
+                        <input type="file" id="input-license" hidden onchange="handleFileSelect(event, 'license')">
+                        <div class="upload-icon">🪪</div>
+                        <p class="upload-text">Drag & Drop License or Click to Browse</p>
+                        <p class="file-name" id="name-license"></p>
+                    </div>
+
+                    <button class="btn" onclick="submitOnboarding()">Verify & Go Online</button>
+                </div>
+
+                <!-- Captain Dashboard (Hidden until onboarding completes) -->
+                <div id="captain-dashboard" style="display: none;">
+
+                    <!-- Top Stats & Toggle -->
+                    <div class="stats-header card" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <h3 style="margin:0; font-size: 16px;">Today's Earnings</h3>
+                            <p style="margin:4px 0 0; font-size:24px; font-weight:bold; color:var(--success);">$124.50</p>
+                            <p style="margin:4px 0 0; font-size:12px; color:var(--text-secondary);">8 Orders Completed</p>
+                        </div>
+                        <div class="toggle-container" style="text-align:center;">
+                            <label class="switch">
+                                <input type="checkbox" id="status-toggle" checked onchange="toggleStatus()">
+                                <span class="slider round"></span>
+                            </label>
+                            <p id="status-text" style="margin:4px 0 0; font-size:12px; font-weight:600; color:var(--success);">ONLINE</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Job Board / Workflow Stepper -->
+                    <div class="job-board">
+                        <h3 style="font-size: 16px; margin-bottom: 12px;">Live Pending Jobs</h3>
+
+                        <div class="card job-card" id="job-1">
+                            <div style="display:flex; justify-content:space-between; margin-bottom: 8px;">
+                                <span style="font-weight:bold;">Delivery #8921</span>
+                                <span style="color:var(--success); font-weight:bold;">$15.00</span>
+                            </div>
+                            <div class="route-info" style="font-size: 14px; margin-bottom: 12px; color:var(--text-secondary);">
+                                <p style="margin:4px 0;"><strong>Pickup:</strong> 123 Main St (2.1 km away)</p>
+                                <p style="margin:4px 0;"><strong>Dropoff:</strong> 456 Elm St</p>
+                                <p style="margin:4px 0;"><strong>Package:</strong> Groceries</p>
+                            </div>
+
+                            <div class="stepper" id="stepper-1">
+                                <button class="btn btn-step" onclick="advanceJob(1, 0)">Claim Job</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
