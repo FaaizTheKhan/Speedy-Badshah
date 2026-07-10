@@ -25,26 +25,68 @@ function toggleTheme() {
     localStorage.setItem('theme', newTheme);
 }
 
-function switchTab(tabId) {
-    // Update navigation buttons
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('active');
-    });
-    document.getElementById(`nav-${tabId}`).classList.add('active');
+let currentRole = null;
 
-    // Update views
+function selectAuthRole(role) {
+    document.getElementById('auth-role').value = role;
+    const cBtn = document.getElementById('role-customer-btn');
+    const capBtn = document.getElementById('role-captain-btn');
+
+    if (role === 'customer') {
+        cBtn.style.border = '2px solid var(--accent-primary)';
+        cBtn.style.background = 'rgba(255, 214, 0, 0.1)';
+        capBtn.style.border = 'none';
+        capBtn.style.background = 'var(--bg-main)';
+    } else {
+        capBtn.style.border = '2px solid var(--accent-primary)';
+        capBtn.style.background = 'rgba(255, 214, 0, 0.1)';
+        cBtn.style.border = 'none';
+        cBtn.style.background = 'var(--bg-main)';
+    }
+}
+
+function handleAuthSubmit(event) {
+    event.preventDefault();
+    const email = document.getElementById('auth-email').value;
+    const password = document.getElementById('auth-password').value;
+    const role = document.getElementById('auth-role').value;
+
+    if (email && password) {
+        // Mock authentication success
+        currentRole = role;
+        routeUser(role);
+    }
+}
+
+function routeUser(role) {
     document.querySelectorAll('.view').forEach(view => {
         view.style.display = 'none';
         view.classList.remove('active');
     });
 
-    const targetView = document.getElementById(`view-${tabId}`);
-    targetView.style.display = 'block';
-    // Small timeout to allow display:block to apply before adding opacity/transition classes if needed
-    setTimeout(() => {
-        targetView.classList.add('active');
-    }, 10);
+    if (role === 'customer') {
+        const view = document.getElementById('view-customer');
+        view.style.display = 'block';
+        setTimeout(() => view.classList.add('active'), 10);
+    } else if (role === 'captain') {
+        const view = document.getElementById('view-captain');
+        view.style.display = 'block';
+        setTimeout(() => view.classList.add('active'), 10);
+    }
 }
+
+function handleLogout() {
+    currentRole = null;
+    document.getElementById('auth-form').reset();
+    document.querySelectorAll('.view').forEach(view => {
+        view.style.display = 'none';
+        view.classList.remove('active');
+    });
+    const view = document.getElementById('view-auth');
+    view.style.display = 'flex';
+    setTimeout(() => view.classList.add('active'), 10);
+}
+
 
 // Global state for calculations
 let promoActive = false;

@@ -29,16 +29,37 @@
             </button>
         </header>
 
-        <!-- Navigation Tabs -->
-        <nav class="app-nav">
-            <button class="nav-btn active" id="nav-customer" onclick="switchTab('customer')">Customer Hub</button>
-            <button class="nav-btn" id="nav-captain" onclick="switchTab('captain')">Captain Console</button>
-        </nav>
-
         <!-- Main Content Area -->
         <main class="app-content">
+        <!-- Dual-Role Auth Gateway -->
+        <section id="view-auth" class="view active" style="display:flex; align-items:center; justify-content:center; padding: 20px;">
+            <div class="card" style="width: 100%; max-width: 400px; text-align: center;">
+                <img src="assets/logo.jpg" alt="Speedy Badshah" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 16px; border: 3px solid var(--accent-primary);">
+                <h2 style="margin: 0 0 8px 0; color: var(--text-primary);">Terminal Access</h2>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 24px;">Select your designation to proceed.</p>
+
+                <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+                    <button class="btn btn-secondary" id="role-customer-btn" style="flex:1; border: 2px solid var(--accent-primary); background: rgba(255, 214, 0, 0.1);" onclick="selectAuthRole('customer')">🛍️ Customer</button>
+                    <button class="btn btn-secondary" id="role-captain-btn" style="flex:1;" onclick="selectAuthRole('captain')">🏍️ Captain</button>
+                </div>
+
+                <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                    <input type="hidden" id="auth-role" value="customer">
+                    <div class="form-group">
+                        <input type="email" id="auth-email" required placeholder="Email Address">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="auth-password" required placeholder="Password">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Authenticate</button>
+                    <p id="auth-error" style="color: var(--error); font-size: 12px; display: none; margin-top: 12px;"></p>
+                </form>
+            </div>
+        </section>
+
             <!-- Customer Hub View -->
-            <section id="view-customer" class="view active">
+            <section id="view-customer" class="view" style="display: none;">
+                <div style="display:flex; justify-content:flex-end; padding: 10px 16px;"><button class="btn-secondary" style="font-size: 12px; padding: 6px 12px;" onclick="handleLogout()">Sign Out</button></div>
                 <div class="card">
                     <h2 style="margin-top:0; font-size:18px;">Schedule a Delivery</h2>
                     <form id="intake-form" onsubmit="handleFormSubmit(event)">
@@ -117,6 +138,7 @@
 
             <!-- Captain Console View -->
             <section id="view-captain" class="view" style="display: none;">
+                <div style="display:flex; justify-content:flex-end; padding: 10px 16px;"><button class="btn-secondary" style="font-size: 12px; padding: 6px 12px;" onclick="handleLogout()">Sign Out</button></div>
 
                 <!-- Driver Onboarding Compliance Flow -->
                 <div class="card" id="onboarding-flow">
