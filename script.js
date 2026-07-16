@@ -298,3 +298,19 @@ function advanceJob(jobId, currentStepIndex) {
         ordersEl.innerText = `${currentOrders + 1} Orders Completed`;
     }
 }
+function launchDemoSession() {
+    // Determine which role to demo based on currently selected tab if we added one,
+    // or default to customer for quick demo.
+    let role = 'customer';
+
+    // We can show a quick prompt or just randomly assign for demo
+    if (confirm("Launch demo as Customer? (Cancel for Captain)")) {
+        role = 'customer';
+    } else {
+        role = 'captain';
+    }
+
+    document.getElementById('auth-role').value = role;
+    currentRole = role;
+    routeUser(role);
+}
