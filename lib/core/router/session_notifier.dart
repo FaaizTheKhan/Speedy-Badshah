@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'session_notifier.g.dart';
 
 /// Enum representing the roles available in the Speedy Badshah app.
-enum AppRole { guest, customer, captain, admin }
+enum AppRole { guest, customer, vendor, captain }
 
 /// A Riverpod Notifier that manages the current user session and role.
 /// Defaults to [AppRole.guest] when unauthenticated.

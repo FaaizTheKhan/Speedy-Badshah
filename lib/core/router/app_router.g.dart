@@ -8,17 +8,13 @@ part of 'app_router.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Provides the GoRouter configuration powered by Riverpod state.
 
 @ProviderFor(router)
 final routerProvider = RouterProvider._();
 
-/// Provides the GoRouter configuration powered by Riverpod state.
-
 final class RouterProvider
     extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
     with $Provider<GoRouter> {
-  /// Provides the GoRouter configuration powered by Riverpod state.
   RouterProvider._()
       : super(
           from: null,
@@ -52,4 +48,4 @@ final class RouterProvider
   }
 }
 
-String _$routerHash() => r'cfb22328b00716f6fbb51088b782e08ac9cd579d';
+String _$routerHash() => r'd6bd4cc9939806a307ce5056080def6280b11369';

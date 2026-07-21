@@ -41,7 +41,7 @@ final class LiveOrdersProvider
   }
 }
 
-String _$liveOrdersHash() => r'b138252d39f75404ef44e06daf1c1b07d4c0779b';
+String _$liveOrdersHash() => r'962b852daf161256023ba3f479b184050249c33b';
 
 abstract class _$LiveOrders extends $Notifier<List<OrderModel>> {
   List<OrderModel> build();

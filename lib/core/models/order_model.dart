@@ -2,7 +2,8 @@ class OrderModel {
   final String id;
   final String customerId;
   final String? captainId;
-  final String status; // broadcasted, accepted, en_route_pickup, arrived_pickup, picked_up, en_route_dropoff, arrived_dropoff, delivered
+  // updated states: placed -> accepted_by_vendor -> preparing -> ready_for_pickup -> rider_assigned -> picked_up -> en_route_dropoff -> delivered
+  final String status;
   final String pickupLocation;
   final String deliveryLocation;
   final String packageType;

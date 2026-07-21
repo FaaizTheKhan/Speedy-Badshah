@@ -5,18 +5,20 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'session_notifier.dart';
 import '../../shell_scaffolds.dart';
 import '../../screens.dart';
-import '../../screens/customer_booking.dart';
-import '../../screens/customer_activity.dart';
+
+import '../../features/customer/customer_home.dart';
+import '../../features/customer/customer_cart.dart';
+import '../../features/customer/customer_orders.dart';
+import '../../features/vendor/vendor_dashboard.dart';
+import '../../features/vendor/vendor_menu.dart';
+import '../../features/vendor/vendor_earnings.dart';
 import '../../screens/customer_profile.dart';
 import '../../screens/captain_dispatch.dart';
 import '../../screens/captain_earnings.dart';
 import '../../screens/captain_profile.dart';
 
-
 part 'app_router.g.dart';
 
-/// A bridge class extending [ChangeNotifier] to pipe Riverpod state changes
-/// into GoRouter's refreshListenable.
 class RouterNotifier extends ChangeNotifier {
   final Ref _ref;
 
@@ -28,7 +30,6 @@ class RouterNotifier extends ChangeNotifier {
   }
 }
 
-/// Provides the GoRouter configuration powered by Riverpod state.
 @riverpod
 GoRouter router(Ref ref) {
   final notifier = RouterNotifier(ref);
@@ -40,28 +41,16 @@ GoRouter router(Ref ref) {
       final role = ref.read(sessionProvider);
       final isGoingToLogin = state.matchedLocation == '/login';
 
-      // 1. Unauthenticated users are locked to /login
       if (role == AppRole.guest) {
         return isGoingToLogin ? null : '/login';
       }
 
-      // 2. Authenticated users on /login are automatically routed to their hubs
       if (isGoingToLogin) {
-        if (role == AppRole.customer) return '/customer/booking';
+        if (role == AppRole.customer) return '/customer/home';
+        if (role == AppRole.vendor) return '/vendor/dashboard';
         if (role == AppRole.captain) return '/captain/dispatch';
       }
 
-      // 3. Customers cannot access paths starting with /captain
-      if (role == AppRole.customer && state.matchedLocation.startsWith('/captain')) {
-        return '/customer/booking';
-      }
-
-      // 4. Captains cannot access paths starting with /customer
-      if (role == AppRole.captain && state.matchedLocation.startsWith('/customer')) {
-        return '/captain/dispatch';
-      }
-
-      // No redirect needed
       return null;
     },
     routes: [
@@ -70,7 +59,7 @@ GoRouter router(Ref ref) {
         builder: (context, state) => const LoginScreen(),
       ),
 
-      // Customer Hub Branches using StatefulShellRoute
+      // Customer Hub
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return CustomerShellScaffold(navigationShell: navigationShell);
@@ -79,16 +68,24 @@ GoRouter router(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/customer/booking',
-                builder: (context, state) => const CustomerBookingScreen(),
+                path: '/customer/home',
+                builder: (context, state) => const CustomerHome(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/customer/activity',
-                builder: (context, state) => const CustomerActivityScreen(),
+                path: '/customer/cart',
+                builder: (context, state) => const CustomerCart(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/customer/orders',
+                builder: (context, state) => const CustomerOrders(),
               ),
             ],
           ),
@@ -103,7 +100,48 @@ GoRouter router(Ref ref) {
         ],
       ),
 
-      // Captain Hub Branches using StatefulShellRoute
+      // Vendor Hub
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return Scaffold(body: navigationShell, bottomNavigationBar: NavigationBar(
+            selectedIndex: navigationShell.currentIndex,
+            onDestinationSelected: navigationShell.goBranch,
+            destinations: const [
+              NavigationDestination(icon: Icon(Icons.dashboard), label: 'Dashboard'),
+              NavigationDestination(icon: Icon(Icons.restaurant_menu), label: 'Menu'),
+              NavigationDestination(icon: Icon(Icons.attach_money), label: 'Earnings'),
+            ]
+          ));
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/vendor/dashboard',
+                builder: (context, state) => const VendorDashboard(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/vendor/menu',
+                builder: (context, state) => const VendorMenu(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/vendor/earnings',
+                builder: (context, state) => const VendorEarnings(),
+              ),
+            ],
+          ),
+        ],
+      ),
+
+      // Captain Hub Branches
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return CaptainShellScaffold(navigationShell: navigationShell);
@@ -120,7 +158,7 @@ GoRouter router(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/captain/earnings',
+                path: '/captain/wallet',
                 builder: (context, state) => const CaptainEarningsScreen(),
               ),
             ],
