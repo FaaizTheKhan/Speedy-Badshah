@@ -3,14 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'session_notifier.dart';
-import 'shell_scaffolds.dart';
-import 'screens.dart';
-import 'screens/customer_booking.dart';
-import 'screens/customer_activity.dart';
-import 'screens/customer_profile.dart';
-import 'screens/captain_dispatch.dart';
-import 'screens/captain_earnings.dart';
-import 'screens/captain_profile.dart';
+import '../../shell_scaffolds.dart';
+import '../../screens.dart';
+import '../../screens/customer_booking.dart';
+import '../../screens/customer_activity.dart';
+import '../../screens/customer_profile.dart';
+import '../../screens/captain_dispatch.dart';
+import '../../screens/captain_earnings.dart';
+import '../../screens/captain_profile.dart';
 
 
 part 'app_router.g.dart';
