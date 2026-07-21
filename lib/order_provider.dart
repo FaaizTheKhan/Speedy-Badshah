@@ -1,5 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'core/services/firebase_service.dart';
+import 'core/models/order_model.dart';
 
 part 'order_provider.g.dart';
 
@@ -13,7 +13,7 @@ class LiveOrders extends _$LiveOrders {
     return [
       OrderModel(
         id: "JOB-702",
-        customerName: "Salman Shah",
+        customerId: "Salman Shah",
         pickupLocation: "I-8 Markaz, Islamabad",
         deliveryLocation: "G-11/3 Street 12, Islamabad",
         packageType: "Documents 📄",
@@ -22,7 +22,7 @@ class LiveOrders extends _$LiveOrders {
       ),
       OrderModel(
         id: "JOB-418",
-        customerName: "Ayesha Bibi",
+        customerId: "Ayesha Bibi",
         pickupLocation: "F-6 Kohsar Market, Islamabad",
         deliveryLocation: "E-11/2 Rawal Arcade, Islamabad",
         packageType: "Food Delivery 🍔",
@@ -39,7 +39,7 @@ class LiveOrders extends _$LiveOrders {
         return OrderModel(
           id: order.id,
           status: 'accepted',
-          customerName: order.customerName,
+          customerId: order.customerId,
           pickupLocation: order.pickupLocation,
           deliveryLocation: order.deliveryLocation,
           packageType: order.packageType,

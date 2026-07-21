@@ -8,103 +8,148 @@ class CustomerProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        title: const Text('My Profile', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: const Color(0xFFFFE500),
+        title: const Text('Profile', style: TextStyle(fontWeight: FontWeight.w900)),
+        backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
         actions: [
-          TextButton(
+          IconButton(
+            icon: const Icon(Icons.logout_rounded, color: Colors.redAccent),
             onPressed: () {
               ref.read(sessionProvider.notifier).switchRole(AppRole.guest);
             },
-            child: const Text('Sign Out', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+            tooltip: 'Sign Out',
           ),
         ],
       ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Card(
-                elevation: 2,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                child: Padding(
-                  padding: const EdgeInsets.all(24.0),
-                  child: Column(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              color: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 32.0, horizontal: 16.0),
+              child: Column(
+                children: [
+                  Stack(
+                    alignment: Alignment.bottomRight,
                     children: [
                       Container(
-                        width: 100,
-                        height: 100,
+                        width: 110,
+                        height: 110,
                         decoration: BoxDecoration(
-                          color: Colors.grey[200],
+                          color: const Color(0xFFFFE500).withOpacity(0.2),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: const Color(0xFFFFE500), width: 3),
+                        ),
+                        child: const Icon(Icons.person, size: 60, color: Colors.black87),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: const BoxDecoration(
+                          color: Colors.black,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.person, size: 60, color: Colors.grey),
-                      ),
-                      const SizedBox(height: 16),
-                      const Text(
-                        'Salman Shah',
-                        style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '0334 9462104',
-                        style: TextStyle(fontSize: 16, color: Colors.grey[600]),
-                      ),
-                      const SizedBox(height: 24),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          _buildStatColumn('Orders', '12'),
-                          _buildStatColumn('Spent', '\$145'),
-                          _buildStatColumn('Saved', '\$20'),
-                        ],
+                        child: const Icon(Icons.edit, size: 16, color: Colors.white),
                       ),
                     ],
                   ),
-                ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Salman Shah',
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
+                  ),
+                  const SizedBox(height: 4),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[100],
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      '+92 334 9462104',
+                      style: TextStyle(fontSize: 14, color: Colors.grey[700], fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      _buildStatColumn('Orders', '12'),
+                      Container(width: 1, height: 40, color: Colors.grey[300]),
+                      _buildStatColumn('Spent', 'Rs. 2400'),
+                      Container(width: 1, height: 40, color: Colors.grey[300]),
+                      _buildStatColumn('Saved', 'Rs. 450', color: Colors.green),
+                    ],
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-              _buildActionCard(Icons.location_on, 'Saved Addresses'),
-              _buildActionCard(Icons.payment, 'Payment Methods'),
-              _buildActionCard(Icons.help_outline, 'Help & Support'),
-              _buildActionCard(Icons.settings, 'Settings'),
-            ],
-          ),
+            ),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Account Settings', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey)),
+                  const SizedBox(height: 8),
+                  _buildActionCard(Icons.location_on_rounded, 'Saved Addresses'),
+                  _buildActionCard(Icons.payment_rounded, 'Payment Methods'),
+                  const SizedBox(height: 16),
+                  const Text('Support', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.grey)),
+                  const SizedBox(height: 8),
+                  _buildActionCard(Icons.help_outline_rounded, 'Help & Support'),
+                  _buildActionCard(Icons.shield_outlined, 'Safety & Security'),
+                ],
+              ),
+            ),
+            const SizedBox(height: 32),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildStatColumn(String label, String value) {
+  Widget _buildStatColumn(String label, String value, {Color? color}) {
     return Column(
       children: [
         Text(
           value,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: color ?? Colors.black),
         ),
         const SizedBox(height: 4),
         Text(
           label,
-          style: const TextStyle(fontSize: 14, color: Colors.grey),
+          style: const TextStyle(fontSize: 13, color: Colors.grey, fontWeight: FontWeight.w600),
         ),
       ],
     );
   }
 
   Widget _buildActionCard(IconData icon, String title) {
-    return Card(
-      elevation: 1,
+    return Container(
       margin: const EdgeInsets.only(bottom: 8),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 5, offset: const Offset(0, 2)),
+        ],
+      ),
       child: ListTile(
-        leading: Icon(icon, color: Colors.black87),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
-        trailing: const Icon(Icons.chevron_right, color: Colors.grey),
+        leading: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: Colors.grey[50],
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(icon, color: Colors.black87),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+        trailing: const Icon(Icons.chevron_right_rounded, color: Colors.grey),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         onTap: () {},
       ),
     );
