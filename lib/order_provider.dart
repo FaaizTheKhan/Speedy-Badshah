@@ -1,5 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'database_service.dart';
+import 'core/services/firebase_service.dart';
 
 part 'order_provider.g.dart';
 

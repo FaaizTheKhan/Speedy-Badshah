@@ -15,15 +15,15 @@ final liveOrdersProvider = LiveOrdersProvider._();
 final class LiveOrdersProvider
     extends $NotifierProvider<LiveOrders, List<OrderModel>> {
   LiveOrdersProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'liveOrdersProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'liveOrdersProvider',
+          isAutoDispose: true,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
 
   @override
   String debugGetCreateSourceHash() => _$liveOrdersHash();
@@ -49,14 +49,11 @@ abstract class _$LiveOrders extends $Notifier<List<OrderModel>> {
   @override
   void runBuild() {
     final ref = this.ref as $Ref<List<OrderModel>, List<OrderModel>>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<List<OrderModel>, List<OrderModel>>,
-              List<OrderModel>,
-              Object?,
-              Object?
-            >;
+    final element = ref.element as $ClassProviderElement<
+        AnyNotifier<List<OrderModel>, List<OrderModel>>,
+        List<OrderModel>,
+        Object?,
+        Object?>;
     element.handleCreate(ref, build);
   }
 }

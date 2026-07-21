@@ -21,15 +21,15 @@ final class SessionNotifierProvider
   /// A Riverpod Notifier that manages the current user session and role.
   /// Defaults to [AppRole.guest] when unauthenticated.
   SessionNotifierProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'sessionProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'sessionProvider',
+          isAutoDispose: true,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
 
   @override
   String debugGetCreateSourceHash() => _$sessionNotifierHash();
@@ -58,14 +58,8 @@ abstract class _$SessionNotifier extends $Notifier<AppRole> {
   @override
   void runBuild() {
     final ref = this.ref as $Ref<AppRole, AppRole>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<AppRole, AppRole>,
-              AppRole,
-              Object?,
-              Object?
-            >;
+    final element = ref.element as $ClassProviderElement<
+        AnyNotifier<AppRole, AppRole>, AppRole, Object?, Object?>;
     element.handleCreate(ref, build);
   }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../order_provider.dart';
-import '../database_service.dart';
+import '../core/services/firebase_service.dart';
 
 class CustomerBookingScreen extends ConsumerStatefulWidget {
   const CustomerBookingScreen({super.key});

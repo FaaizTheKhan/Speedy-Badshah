@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'session_notifier.dart';
+import 'core/router/session_notifier.dart';
 
 import 'screens/customer_booking.dart';
 import 'screens/customer_activity.dart';
